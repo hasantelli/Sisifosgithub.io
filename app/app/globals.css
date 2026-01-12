@@ -1,0 +1,780 @@
+@import "tailwindcss";
+
+/* =============================================
+   SISIFOS KITAPEVI - Global Styles
+   Premium E-Book Platform
+============================================= */
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+
+  /* Gold color palette */
+  --gold-300: #F0D78C;
+  --gold-400: #E5C375;
+  --gold-500: #D4AF60;
+  --gold-600: #C5A059;
+  --gold-700: #A08040;
+
+  /* Glass effect colors */
+  --glass-bg: rgba(0, 0, 0, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom gold colors for Tailwind */
+  --color-gold-300: #F0D78C;
+  --color-gold-400: #E5C375;
+  --color-gold-500: #D4AF60;
+  --color-gold-600: #C5A059;
+  --color-gold-700: #A08040;
+}
+
+/* =============================================
+   Glassmorphism Effects
+============================================= */
+.glass-card {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(197, 160, 101, 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card-active {
+  border-color: #C5A065;
+  box-shadow: 0 0 15px rgba(197, 160, 101, 0.2);
+}
+
+/* =============================================
+   Text Utilities
+============================================= */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.glow-text {
+  text-shadow: 0 0 8px rgba(197, 160, 101, 0.6);
+}
+
+/* =============================================
+   Layout Adjustments (iOS Safari fix)
+============================================= */
+.min-h-screen-ios {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+html {
+  height: -webkit-fill-available;
+}
+
+/* =============================================
+   Base Body Styles
+============================================= */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', Arial, sans-serif;
+  min-height: max(884px, 100dvh);
+}
+
+/* =============================================
+   Gold Text Glow Effect
+============================================= */
+.text-gold-glow {
+  color: #E5C375;
+  text-shadow: 0 0 15px rgba(229, 195, 117, 0.4);
+}
+
+/* =============================================
+   Gold Gradient Button
+============================================= */
+.btn-gold {
+  background: linear-gradient(45deg, #C5A059, #E5C375);
+  color: #1a1a1a;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(197, 160, 89, 0.5);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* =============================================
+   Custom Input Styles
+============================================= */
+.input-gold {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #E5C375;
+  transition: all 0.3s ease;
+}
+
+.input-gold:focus {
+  outline: none;
+  border-color: #D4AF60;
+  box-shadow: 0 0 0 2px rgba(212, 175, 96, 0.3);
+}
+
+.input-gold::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* =============================================
+   Loading Spinner
+============================================= */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}
+
+/* =============================================
+   Shake Animation (for error feedback)
+============================================= */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* =============================================
+   Fade In Animation
+============================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* =============================================
+   Pulse Animation for Icons
+============================================= */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* =============================================
+   Premium Login Effects
+============================================= */
+
+/* Shimmer/Shine Effect */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+
+  100% {
+    transform: translateX(200%) rotate(25deg);
+  }
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.01) 25%,
+      rgba(197, 160, 101, 0.06) 50%,
+      rgba(255, 255, 255, 0.01) 75%,
+      transparent 100%);
+  transform: rotate(25deg);
+  animation: shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floating Animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Animated Gradient Border */
+@keyframes gradient-border {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-border {
+  position: relative;
+  border: none !important;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  background: linear-gradient(60deg,
+      rgba(197, 160, 101, 0.6),
+      rgba(229, 195, 117, 0.4),
+      rgba(139, 115, 85, 0.3),
+      rgba(212, 175, 96, 0.5));
+  background-size: 200% 200%;
+  animation: gradient-border 8s ease infinite;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: rgba(20, 20, 20, 0.98);
+  z-index: -1;
+}
+
+/* Aurora/Northern Lights Background */
+@keyframes aurora {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0) scale(1);
+  }
+
+  25% {
+    opacity: 0.5;
+    transform: translateY(-5%) scale(1.02);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: translateY(5%) scale(0.98);
+  }
+
+  75% {
+    opacity: 0.6;
+    transform: translateY(-3%) scale(1.01);
+  }
+}
+
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.aurora-layer {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -25%;
+  left: -25%;
+  background: radial-gradient(ellipse at 50% 50%,
+      rgba(197, 160, 101, 0.15) 0%,
+      transparent 50%);
+  animation: aurora 8s ease-in-out infinite;
+}
+
+.aurora-layer:nth-child(2) {
+  background: radial-gradient(ellipse at 30% 70%,
+      rgba(139, 115, 85, 0.12) 0%,
+      transparent 45%);
+  animation-delay: -2s;
+  animation-duration: 10s;
+}
+
+.aurora-layer:nth-child(3) {
+  background: radial-gradient(ellipse at 70% 30%,
+      rgba(229, 195, 117, 0.1) 0%,
+      transparent 40%);
+  animation-delay: -4s;
+  animation-duration: 12s;
+}
+
+/* Glow Pulse Effect */
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    text-shadow: 0 0 15px rgba(229, 195, 117, 0.4);
+    filter: brightness(1);
+  }
+
+  50% {
+    text-shadow: 0 0 30px rgba(229, 195, 117, 0.8), 0 0 60px rgba(197, 160, 101, 0.4);
+    filter: brightness(1.1);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Logo Glow Pulse */
+@keyframes logo-glow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(197, 160, 101, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 25px rgba(197, 160, 101, 0.6)) drop-shadow(0 0 50px rgba(229, 195, 117, 0.3));
+  }
+}
+
+.animate-logo-glow {
+  animation: logo-glow 3s ease-in-out infinite;
+}
+
+/* Particle Effect Styles */
+@keyframes particle-float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100vh) translateX(20px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #E5C375 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-float 8s ease-in-out infinite;
+}
+
+/* Book Page Flip Effect for Logo */
+@keyframes book-flip {
+
+  0%,
+  100% {
+    transform: perspective(400px) rotateY(0deg);
+  }
+
+  25% {
+    transform: perspective(400px) rotateY(5deg);
+  }
+
+  75% {
+    transform: perspective(400px) rotateY(-5deg);
+  }
+}
+
+.animate-book-flip {
+  animation: book-flip 4s ease-in-out infinite;
+}
+
+/* Ember/Fire Particles */
+@keyframes ember {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-150px) scale(0);
+    opacity: 0;
+  }
+}
+
+.ember {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #E5C375 0%, #C5A065 50%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ember 3s ease-out infinite;
+  box-shadow: 0 0 10px #C5A065;
+}
+
+/* 3D Tilt Effect Container */
+.tilt-container {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.tilt-card {
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* Typing Cursor */
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: #E5C375;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+/* Input Focus Glow Enhancement */
+.input-gold:focus {
+  box-shadow: 0 0 0 2px rgba(212, 175, 96, 0.3), 0 0 20px rgba(197, 160, 101, 0.2);
+}
+
+/* Button Hover Shine */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-gold:hover::before {
+  left: 100%;
+}
+
+/* =============================================
+   Enhanced Background Effects
+============================================= */
+
+/* Twinkling Stars */
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 6px #fff, 0 0 12px rgba(229, 195, 117, 0.5);
+}
+
+/* Light Rays Effect */
+@keyframes light-ray {
+  0% {
+    opacity: 0;
+    transform: translateY(100%) rotate(var(--ray-angle));
+  }
+
+  10% {
+    opacity: 0.3;
+  }
+
+  90% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-100%) rotate(var(--ray-angle));
+  }
+}
+
+.light-ray {
+  position: absolute;
+  width: 2px;
+  height: 150px;
+  background: linear-gradient(to top,
+      transparent,
+      rgba(197, 160, 101, 0.4),
+      rgba(229, 195, 117, 0.6),
+      rgba(197, 160, 101, 0.4),
+      transparent);
+  pointer-events: none;
+  animation: light-ray 6s ease-in-out infinite;
+  filter: blur(1px);
+}
+
+/* Floating Orbs */
+@keyframes float-orb {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.2;
+  }
+
+  25% {
+    transform: translate(20px, -30px) scale(1.1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translate(-10px, -50px) scale(0.9);
+    opacity: 0.3;
+  }
+
+  75% {
+    transform: translate(-20px, -20px) scale(1.05);
+    opacity: 0.35;
+  }
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float-orb 12s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+.floating-orb--gold {
+  background: radial-gradient(circle, rgba(197, 160, 101, 0.4) 0%, transparent 70%);
+}
+
+.floating-orb--blue {
+  background: radial-gradient(circle, rgba(100, 150, 200, 0.3) 0%, transparent 70%);
+}
+
+.floating-orb--purple {
+  background: radial-gradient(circle, rgba(150, 100, 180, 0.25) 0%, transparent 70%);
+}
+
+/* Dust Motes */
+@keyframes dust-float {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-10vh) translateX(50px);
+    opacity: 0;
+  }
+}
+
+.dust-mote {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(229, 195, 117, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: dust-float 15s linear infinite;
+  box-shadow: 0 0 3px rgba(229, 195, 117, 0.5);
+}
+
+/* Bokeh Effect */
+@keyframes bokeh {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  pointer-events: none;
+  animation: bokeh 8s ease-in-out infinite;
+  filter: blur(2px);
+}
+
+/* Magical Sparkle */
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle::before,
+.sparkle::after {
+  content: '';
+  position: absolute;
+  background: #E5C375;
+}
+
+.sparkle::before {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.sparkle::after {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
